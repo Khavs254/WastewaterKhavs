@@ -1,116 +1,181 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bedsitter waste water layout: 3D sketch</title>
-<meta name="claude:search" content="Interactive 3D sketch of a row of four mirrored bedsitters showing WC and kitchen waste pipes. WC pairs share a vent stack and an inspection chamber, kitchen pairs share a trapped gully, and one collector drain under the verandah carries flow to a septic tank or sewer. Animated flow particles, orbit controls and preset views.">
+<title>17-unit bedsitter site: water systems 3D sketch v2</title>
+<meta name="claude:search" content="Interactive 3D site sketch of a 17-unit bedsitter development. Shows WC pans, sinks, vent stacks, inspection chambers and trapped gullies in every unit, black water to a pit latrine, grey water through a grease trap to a soakpit, gutter-only roof water into a near-unit ground tank then a tower-base tank and pump, and storm water to the gate. Toggle systems, orbit and use preset views.">
 <style>
 :root{--bg:#f4f1ea;--fg:#1f2421;--mut:#5f655f;--card:#fff;--bd:#d9d4c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1e1c;--fg:#ecebe6;--mut:#a5a89f;--card:#252926;--bd:#3a3f3b}}
 :root[data-theme="dark"]{--bg:#1b1e1c;--fg:#ecebe6;--mut:#a5a89f;--card:#252926;--bd:#3a3f3b}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-.w{max-width:1000px;margin:0 auto;padding:16px}
+.w{max-width:1040px;margin:0 auto;padding:16px}
 h1{font-size:20px;font-weight:600;margin:0 0 2px}
 .s{color:var(--mut);font-size:14px;margin:0 0 12px}
-#v{position:relative;height:min(64vh,580px);min-height:360px;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:#dfe9ee}
+#v{position:relative;height:min(66vh,620px);min-height:380px;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:#dfe9ee}
 #v canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-.lb{position:absolute;transform:translate(-50%,-120%);font-size:12px;background:rgba(255,255,255,.9);color:#1f2421;padding:2px 7px;border-radius:10px;pointer-events:none;white-space:nowrap}
-.bt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.lb{position:absolute;transform:translate(-50%,-120%);font-size:11.5px;background:rgba(255,255,255,.9);color:#1f2421;padding:2px 7px;border-radius:10px;pointer-events:none;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.row small{color:var(--mut);font-size:13px;margin-right:4px}
 button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
 button.on{background:#0f6e56;color:#fff;border-color:#0f6e56}
-.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin:4px 0 10px}
 .lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:14px}
 .c b{display:block;margin-bottom:2px}.c span{color:var(--mut);font-size:13px}
 .n{font-size:13px;color:var(--mut);margin:12px 0 0}
 </style></head><body><div class="w">
-<h1>Waste water collection: WC pairs and kitchen pairs</h1>
-<p class="s">Four mirrored units (1 to 4), seen from the verandah side. Drag to orbit, scroll or pinch to zoom.</p>
+<h1>17 units: waste piping, rain water and storm water</h1>
+<p class="s">Back wing 4, left wing 5, middle block 4, right wing 4, seen from the gate side. The ground is see-through so the underground pipes show: use Black water or Grey water to isolate each line. Drag to orbit, scroll or pinch to zoom.</p>
 <div id="v"></div>
-<div class="bt" id="bt"><button class="on" data-v="0">Overview</button><button data-v="1">WC pair</button><button data-v="2">Kitchen pair</button><button data-v="3">Collector run</button></div>
-<div class="lg"><span><i style="background:#7a4a2b"></i>WC soil pipe</span><span><i style="background:#2f80c0"></i>Kitchen waste</span><span><i style="background:#2e8b57"></i>Collector drain</span></div>
+<div class="row" id="sys"><small>Show:</small><button class="on" data-s="all">All</button><button data-s="b">Black water</button><button data-s="g">Grey water</button><button data-s="r">Rain water</button><button data-s="s">Storm water</button></div>
+<div class="row" id="vw"><small>View:</small><button class="on" data-v="0">Overview</button><button data-v="1">Unit pairs</button><button data-v="2">Pit and soakpit</button><button data-v="3">Tanks and tower</button><button data-v="4">Gate and road</button></div>
+<div class="lg"><span><i style="background:#7a4a2b"></i>Black water (WC)</span><span><i style="background:#2f80c0"></i>Grey water (kitchen)</span><span><i style="background:#14a3a0"></i>Roof rain water</span><span><i style="background:#7fc4f5"></i>Storm water on the ground</span></div>
 <div class="g">
-<div class="c"><b>WC pair (units 1|2 and 3|4)</b><span>Two pans back to back feed one shared vent stack and one inspection chamber in the verandah, in front of the party wall.</span></div>
-<div class="c"><b>Kitchen pair (units 2|3)</b><span>Both sink wastes drop below the floor into one trapped gully with a grease trap, in front of the kitchen windows and clear of the doors.</span></div>
-<div class="c"><b>Collector</b><span>One drain under the verandah picks up every chamber and gully and falls to a single trunk toward the septic tank or sewer.</span></div>
+<div class="c"><b>In every unit</b><span>Pans back to back share a vent stack and one chamber at the front. Sinks drop below the floor to a trapped gully. Units alternate so WCs pair with WCs and kitchens with kitchens.</span></div>
+<div class="c"><b>Black and grey stay separate</b><span>Chambers feed the trunk to the existing pit latrine. Gullies feed a grease trap and the soakpit. The two never meet.</span></div>
+<div class="c"><b>Roof water, gutters only</b><span>Valley gutters collect from the roofs and run to the ground tank beside the units. It flows by gravity to the tank at the tower base, where the pump lifts it.</span></div>
+<div class="c"><b>Storm water</b><span>The ground falls toward the gate and joins the road drain. Tank overflow goes the same way.</span></div>
 </div>
-<p class="n">Illustrative sketch. The collector fall is exaggerated, and pipe sizes, depths and fixture positions follow detailed design.</p>
+<p class="n">Illustrative sketch. The unit pairing is assumed from the alternating plan, and the pit, soakpit, tanks, tower and collector gutter positions are indicative. Slopes and pipe sizes are exaggerated.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const wrap=document.getElementById('v');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xdfe9ee);
-const cam=new THREE.PerspectiveCamera(40,1,0.1,500);
+const cam=new THREE.PerspectiveCamera(40,1,0.1,600);
 const ren=new THREE.WebGLRenderer({antialias:true});wrap.appendChild(ren.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a78,.85));
-const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(-10,25,30);scene.add(sun);
-const g=new THREE.Group();scene.add(g);
+const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(-20,40,50);scene.add(sun);
+const G={u:new THREE.Group(),b:new THREE.Group(),g:new THREE.Group(),r:new THREE.Group(),s:new THREE.Group()};
+for(const k in G)scene.add(G[k]);
+let cg=G.u;const use=k=>{cg=G[k]};
 const mat=(c,o)=>new THREE.MeshLambertMaterial(o?{color:c,transparent:true,opacity:o,depthWrite:false}:{color:c});
-function box(x1,x2,y1,y2,z1,z2,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),mat(c,o));m.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);g.add(m);return m}
+function box(x1,x2,y1,y2,z1,z2,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),mat(c,o));m.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);cg.add(m);return m}
+function cyl(x,z,r,y1,y2,c,o){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,y2-y1,20),mat(c,o));m.position.set(x,(y1+y2)/2,z);cg.add(m);return m}
 function seg(a,b,r,c){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);if(d.length()<1e-6)return;
  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),mat(c));m.position.copy(A.clone().add(B).multiplyScalar(.5));
- m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());g.add(m)}
-function pipe(p,r,c){for(let i=0;i<p.length-1;i++)seg(p[i],p[i+1],r,c);p.forEach(q=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat(c));s.position.set(...q);g.add(s)})}
-function cyl(x,z,r,y1,y2,c,o){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,y2-y1,20),mat(c,o));m.position.set(x,(y1+y2)/2,z);g.add(m);return m}
-const BR=0x7a4a2b,BL=0x2f80c0,GR=0x2e8b57,ZV=4.15,XE=16.8;
-const yc=x=>-0.8-0.015*x;
-// ground, slabs, shells
-box(-1,18.5,-1.5,0,-0.5,10,0x8a7550,.22);
-box(0,15.6,-0.1,0.03,0,4.6,0xd8d2c2);
-const eg=new THREE.EdgesGeometry(new THREE.BoxGeometry(3.9,2.6,3.7));
-for(let i=0;i<4;i++){box(i*3.9+.02,(i+1)*3.9-.02,0.03,2.6,0.02,3.7,0xcfd8dc,.10);
- const l=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0x6b7570}));l.position.set(i*3.9+1.95,1.3,1.85);g.add(l)}
-box(0,15.6,0.03,2.6,-0.06,0.02,0xb9b2a0,.35);
-// WC cubicles, pans
-[3.9,11.7].forEach(w=>{[-1,1].forEach(s=>{
- const px=w+s*0.65;
- box(Math.min(w,w+s*1.35),Math.max(w,w+s*1.35),0.03,0.06,2.2,3.7,0x9ec5e6);
- box(w+s*1.35-0.04,w+s*1.35+0.04,0.03,2.6,2.2,3.7,0xb7c6cf,.25);
- box(Math.min(w,w+s*1.35),Math.max(w,w+s*1.35),0.03,2.6,2.16,2.24,0xb7c6cf,.25);
- box(px-.2,px+.2,0.06,0.45,3.0,3.4,0xffffff);box(px-.2,px+.2,0.45,0.95,3.45,3.65,0xf2f2f2);
- pipe([[px,0.1,3.2],[px,-0.35,3.2],[w,-0.35,3.2]],.06,BR)})
- pipe([[w,-0.35,3.2],[w,-0.35,ZV],[w,yc(w),ZV]],.06,BR);
- pipe([[w,-0.35,3.2],[w,3.5,3.2]],.05,0xc9c9c9);
- const m=cyl(w,ZV,.35,yc(w)-.12,0.02,0x9a9a9a,.35);cyl(w,ZV,.35,0.02,0.05,0x333333)});
-// kitchens
-[[0.65,0.65],[7.15,7.8],[8.45,7.8],[14.95,14.95]].forEach(([sx,gx])=>{
- box(sx-.6,sx+.6,0.03,0.9,3.0,3.6,0xd9a441);box(sx-.2,sx+.2,0.9,0.95,3.15,3.45,0x555555);
- pipe([[sx,0.85,3.3],[sx,-0.25,3.3],[sx,-0.25,ZV],[gx,-0.25,ZV]],.045,BL)});
-[0.65,7.8,14.95].forEach(x=>{cyl(x,ZV,.16,yc(x)-.1,0.02,0xd9a441,.5);cyl(x,ZV,.16,0.02,0.05,0x444444)});
-// collector, trunk, tank
-pipe([[0.65,yc(0.65),ZV],[XE,yc(XE),ZV],[XE,yc(XE),7.6]],.08,GR);
-box(XE-.9,XE+.9,-2.0,-0.6,7.6,9.4,0xbcc8c2,.4);
-// flow particles
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());cg.add(m)}
+function pipe(p,r,c){for(let i=0;i<p.length-1;i++)seg(p[i],p[i+1],r,c);p.forEach(q=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat(c));s.position.set(...q);cg.add(s)})}
+function roofX(xa,ya,xb,yb,z1,z2){const L=Math.hypot(xb-xa,yb-ya),m=new THREE.Mesh(new THREE.BoxGeometry(L,.08,z2-z1),mat(0x2e7d3a,.4));
+ m.position.set((xa+xb)/2,(ya+yb)/2,(z1+z2)/2);m.rotation.z=Math.atan2(yb-ya,xb-xa);cg.add(m)}
+function roofZ(za,ya,zb,yb,x1,x2){const L=Math.hypot(zb-za,yb-ya),m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,.08,L),mat(0x2e7d3a,.4));
+ m.position.set((x1+x2)/2,(ya+yb)/2,(za+zb)/2);m.rotation.x=-Math.atan2(yb-ya,zb-za);cg.add(m)}
+const BRN=0x7a4a2b,BLU=0x2f80c0,TEL=0x14a3a0,AMB=0xd9a441;
+const PIT=[[13.2,-1.35,27],[14,-2.0,27]],SK=[[5.2,-1.2,29.5],[5.2,-1.4,30.4]];
+const yB=z=>-0.97-0.33*(z-4.6)/22.4,yG=z=>-0.65-0.35*(z-4.9)/23.3;
 const PS=[];
-function mk(path,col){const P=path.map(p=>new THREE.Vector3(...p));const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+P[i].distanceTo(P[i-1]));
- for(let k=0;k<3;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),mat(col));g.add(m);PS.push({m,P,cum,ph:k/3})}}
-const tail=x=>[[x,yc(x),ZV],[XE,yc(XE),ZV],[XE,yc(XE),7.6]];
-[3.9,11.7].forEach(w=>[-1,1].forEach(s=>{const px=w+s*.65;mk([[px,0.1,3.2],[px,-0.35,3.2],[w,-0.35,3.2],[w,-0.35,ZV],[w,yc(w),ZV],...tail(w).slice(1)],0xb06a3a)}));
-[[0.65,0.65],[7.15,7.8],[8.45,7.8],[14.95,14.95]].forEach(([sx,gx])=>mk([[sx,0.85,3.3],[sx,-0.25,3.3],[sx,-0.25,ZV],[gx,-0.25,ZV],[gx,yc(gx),ZV],...tail(gx).slice(1)],0x5aa9e6));
+function mk(path,col,gk,n,sp,r,flat){const P=path.map(p=>new THREE.Vector3(...p));const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+P[i].distanceTo(P[i-1]));
+ for(let k=0;k<n;k++){const m=new THREE.Mesh(flat?new THREE.CylinderGeometry(r,r,.03,10):new THREE.SphereGeometry(r||.1,10,8),mat(col));G[gk].add(m);PS.push({m,P,cum,ph:k/n,sp})}}
+// site
+use('u');
+box(-40,56,-0.12,-0.07,-40,70,0x9db88a,.3);box(-2,18.2,-4.6,-0.07,-2,37,0x8a7550,.16);
+box(0,16.2,-0.07,0.02,0,33.4,0xc4bfae,.2);box(-4,20.2,-0.07,0.03,34.4,44,0x5a5f66);box(-4,20.2,-0.35,0.0,34.4,35.0,0x2f3a45);box(6.4,9.8,-0.1,0.02,33.0,33.5,0x555e66);
+box(-0.2,0,0,2.4,-0.2,33.6,0xd8d0bd,.5);box(16.2,16.4,0,2.4,-0.2,33.6,0xd8d0bd,.5);box(-0.2,16.4,0,2.4,-0.2,0,0xd8d0bd,.5);
+box(-0.2,6.0,0,2.4,33.4,33.6,0xd8d0bd,.5);box(10.2,16.4,0,2.4,33.4,33.6,0xd8d0bd,.5);
+box(6.0,6.4,0,2.4,33.3,33.5,0x7a756a);box(9.8,10.2,0,2.4,33.3,33.5,0x7a756a);box(6.4,8.1,0,2.0,33.38,33.42,0xba7517,.5);box(8.1,9.8,0,2.0,33.38,33.42,0xba7517,.5);
+const eg=new THREE.EdgesGeometry(new THREE.BoxGeometry(3.9,2.8,3.9));
+function unit(cx,cz){box(cx-1.95,cx+1.95,0.02,2.8,cz-1.95,cz+1.95,0xcfd8dc,.14);const l=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0x6b7570}));l.position.set(cx,1.41,cz);cg.add(l)}
+for(let i=0;i<4;i++){unit(2.1+4*i,2.2);unit(8.1,7.4+4*i);unit(14,7.4+4*i)}
+for(let i=0;i<5;i++)unit(2.2,7.4+4*i);
+roofX(0,3.3,4.8,2.8,5.4,25.6);roofX(5.5,2.8,8.1,3.4,5.4,21.6);roofX(8.1,3.4,10.7,2.8,5.4,21.6);roofX(11.3,2.8,16.2,3.3,5.4,21.6);roofZ(0,3.3,4.6,2.8,0,16.2);
+// wings: map(u,v)->[x,z], v inward from the front wall; nU units from u=u0; ln = line x (or z) for black/grey; ch=chamber point
+const WG=[{k:'L',m:(u,v)=>[4.2-v,u],u0:5.4,n:5,xb:4.6,xg:4.9},{k:'M',m:(u,v)=>[10.1-v,u],u0:5.4,n:4,xb:10.5,xg:10.8},{k:'R',m:(u,v)=>[11.9+v,u],u0:5.4,n:4,xb:11.5,xg:11.2},{k:'B',m:(u,v)=>[u,4.2-v],u0:0.1,n:4,xb:4.6,xg:4.9}];
+const bth=(m,a,b,c,d,y1,y2,col,o)=>{const p=m(a,c),q=m(b,d);box(Math.min(p[0],q[0]),Math.max(p[0],q[0]),y1,y2,Math.min(p[1],q[1]),Math.max(p[1],q[1]),col,o)};
+const P3=(m,u,v,y)=>{const q=m(u,v);return [q[0],y,q[1]]};
+const CH=[],GU=[];
+WG.forEach(w=>{const m=w.m;
+ for(let i=0;i<w.n;i++){const a=w.u0+4*i,b=a+4,ks=i%2==0;const us=ks?a+.65:b-.65,up=ks?b-.65:a+.65;
+  const wetW=(ks&&i<w.n-1)||(!ks&&i>0);
+  // kitchen
+  use('u');bth(m,us-.6,us+.6,.1,.7,.03,.9,AMB);bth(m,us-.2,us+.2,.2,.6,.9,.95,0x555555);
+  bth(m,up-.67,up+.67,.1,1.6,.03,.06,0x9ec5e6);bth(m,up-.2,up+.2,.45,.85,.06,.45,0xffffff);bth(m,up-.2,up+.2,.85,1.05,.45,.95,0xf2f2f2);
+  // gully for this sink: K|K wall or outer end
+  const kw=ks?(i>0?a:null):(i<w.n-1?b:null);const ug=kw!==null?kw:us;
+  use('g');pipe([P3(m,us,.4,.85),P3(m,us,.4,-.25),P3(m,us,-.7,-.25),P3(m,ug,-.7,-.25)],.045,BLU);
+  const gp=[ug,us];GU.push([w.k,ug,ug==us?'e':'k']);
+  // gully path for particles
+  const gx=m(ug,-.7);const tailG=w.k=='B'?(ug<4.5?[[ug,-.6,4.9],[4.9,-.65,4.9],[4.9,-1,28.2],[5.2,-1,28.2]]:ug<12?[[ug,-.6,4.9],[10.8,-.65,4.9],[10.8,-1,28.2],[5.2,-1,28.2]]:[[ug,-.6,4.9],[11.2,-.65,4.9],[11.2,-1,28.2],[10.8,-1,28.2],[5.2,-1,28.2]]):
+   w.k=='L'?[[4.9,yG(ug),ug],[4.9,-1,28.2],[5.2,-1,28.2]]:w.k=='M'?[[10.8,yG(ug),ug],[10.8,-1,28.2],[5.2,-1,28.2]]:[[11.2,yG(ug),ug],[11.2,-1,28.2],[10.8,-1,28.2],[5.2,-1,28.2]];
+  mk([P3(m,us,.4,.85),P3(m,us,.4,-.25),P3(m,us,-.7,-.25),P3(m,ug,-.7,-.25),...tailG,...SK],0x5aa9e6,'g',2,2.2);
+  // WC
+  const uc=wetW?(ks?b:a):up;use('b');
+  const pp=[P3(m,up,.65,.1),P3(m,up,.65,-.35),P3(m,uc,.65,-.35),P3(m,uc,-.4,-.35),P3(m,uc,-.4,-1.15)];pipe(pp,.06,BRN);
+  if(wetW){pipe([P3(m,uc,.65,-.35),P3(m,uc,.65,3.5)],.05,0xc9c9c9);if(!CH.some(c=>c[0]==w.k&&c[1]==uc))CH.push([w.k,uc])}
+  else{pipe([P3(m,up+.3,.65,-.35),P3(m,up+.3,.65,3.5)],.05,0xc9c9c9);CH.push([w.k,uc])}
+  let tailB;const cq=m(uc,-.4);
+  tailB=w.k=='B'?(uc<8?[[4.1,-.95,4.6],[4.6,-.97,4.6],[4.6,-1.3,27],[10.5,-1.3,27],[11.5,-1.3,27]]:[[12.1,-.95,4.6],[11.5,-.97,4.6],[11.5,-1.3,27]]):
+   w.k=='L'?[[4.6,yB(uc),uc],[4.6,-1.3,27],[10.5,-1.3,27],[11.5,-1.3,27]]:w.k=='M'?[[10.5,yB(uc),uc],[10.5,-1.3,27],[11.5,-1.3,27]]:[[11.5,yB(uc),uc],[11.5,-1.3,27]];
+  mk([...pp,...tailB,...PIT],0xb06a3a,'b',2,2.2);
+ }});
+// chambers and gullies as drawn
+use('b');CH.forEach(([k,u])=>{const w=WG.find(x=>x.k==k);const q=w.m(u,-.4);cyl(q[0],q[1],.3,-1.45,0.03,0x9a9a9a,.35);cyl(q[0],q[1],.3,.03,.08,0x333333)});
+use('g');GU.forEach(([k,u])=>{const w=WG.find(x=>x.k==k);const q=w.m(u,-.7);cyl(q[0],q[1],.15,-1.05,0.03,AMB,.6);cyl(q[0],q[1],.15,.03,.07,0x444444)});
+// black lines
+use('b');
+pipe([[4.1,-.95,4.6],[4.6,-.97,4.6],[4.6,-1.3,27],[10.5,-1.3,27],[11.5,-1.3,27],[13.2,-1.35,27]],.09,BRN);
+pipe([[12.1,-.95,4.6],[11.5,-.97,4.6],[11.5,-1.3,27]],.09,BRN);pipe([[10.5,-1.0,9.4],[10.5,-1.3,27]],.09,BRN);
+cyl(14,27,1.0,-4.2,0,BRN,.3);cyl(14,27,1.05,0,.1,0x555555);pipe([[14.7,0,27],[14.7,3.2,27]],.07,0xc9c9c9);
+// grey lines
+use('g');
+pipe([[0.75,-.6,4.9],[4.9,-.65,4.9],[4.9,-1,28.2],[5.2,-1,28.2]],.07,BLU);
+pipe([[8.1,-.6,4.9],[10.8,-.65,4.9],[10.8,-1,28.2],[5.2,-1,28.2]],.07,BLU);
+pipe([[15.45,-.6,4.9],[11.2,-.65,4.9],[11.2,-1,28.2],[10.8,-1,28.2]],.07,BLU);
+pipe([[5.2,-1,28.2],[5.2,-1.2,29.5]],.07,BLU);box(4.8,5.6,-1.35,-.65,27.9,28.5,AMB,.55);
+cyl(5.2,30.4,1.0,-3.0,0,0xd8c9a3,.35);cyl(5.2,30.4,1.0,0,.08,0x666666);
+// rain: valley gutters, collector, tank 2 (near units), tank 1 (tower base), tower
+use('r');
+const V1=[[5.15,2.64,4.5],[5.15,2.46,22.4],[5.15,2.40,26.7],[2.3,2.36,26.7]],V2=[[11.0,2.66,4.5],[11.0,2.50,22.4],[5.15,2.44,22.4]];
+pipe(V1,.1,TEL);pipe(V2,.1,TEL);pipe([[2.3,2.36,26.7],[2.3,1.75,26.7]],.06,TEL);
+[[0,2.76,4.5],[5.15,2.68,4.5]],[[8.1,2.76,4.5],[5.15,2.68,4.5]];
+pipe([[0,2.76,4.5],[5.15,2.68,4.5]],.08,TEL);pipe([[8.1,2.76,4.5],[5.15,2.68,4.5]],.08,TEL);pipe([[8.1,2.76,4.5],[11.0,2.68,4.5]],.08,TEL);pipe([[16.2,2.76,4.5],[11.0,2.68,4.5]],.08,TEL);
+[[8.1,22.4],[5.15,26.5],[3.2,26.7]].forEach(([x,z])=>cyl(x,z,.05,0,2.4,0x555e66));
+cyl(2.3,26.7,.95,0,1.8,0x9fb7c9,.35);cyl(2.3,26.7,.9,0,1.2,0x3b9ae1,.55);
+pipe([[2.3,.3,27.6],[2.3,-.6,27.6],[2.3,-.65,30.8],[2.3,.3,30.8]],.07,TEL);
+cyl(2.9,31.8,1.0,0,1.8,0x9fb7c9,.35);cyl(2.9,31.8,.95,0,1.1,0x3b9ae1,.55);box(1.45,1.8,.05,.4,31.6,32.0,0x555e66);
+pipe([[1.9,.5,31.8],[1.25,.5,31.8],[1.25,5.9,31.8]],.05,0x0e7c7a);
+[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].forEach(([a,b])=>cyl(.95+a,31.8+b,.05,0,5.8,0x555e66));
+box(.35,1.55,5.8,5.9,31.2,32.4,0x555e66);cyl(.65,31.8,.3,5.9,7.2,0x3b6ea8,.85);cyl(1.25,31.8,.3,5.9,7.2,0x3b6ea8,.85);
+pipe([[3.9,1.3,31.8],[4.2,1.3,31.8],[4.2,-.4,31.8],[4.2,-.4,33.4],[6.6,-.4,33.4]],.05,TEL);
+mk([[0,2.76,4.5],[5.15,2.68,4.5],[5.15,2.46,22.4],[5.15,2.40,26.7],[2.3,2.36,26.7],[2.3,.4,26.7]],0x39c6c2,'r',5,1.6,.1);
+mk([[8.1,2.76,4.5],[5.15,2.68,4.5],[5.15,2.46,22.4],[5.15,2.40,26.7],[2.3,2.36,26.7],[2.3,.4,26.7]],0x39c6c2,'r',4,1.6,.1);
+mk([[16.2,2.76,4.5],[11.0,2.68,4.5],[11.0,2.5,22.4],[5.15,2.44,22.4],[5.15,2.40,26.7],[2.3,2.36,26.7],[2.3,.4,26.7]],0x39c6c2,'r',5,1.6,.1);
+mk([[2.3,.3,27.6],[2.3,-.6,27.6],[2.3,-.65,30.8],[2.3,.3,30.8]],0x39c6c2,'r',3,1.0,.1);
+mk([[1.9,.5,31.8],[1.25,.5,31.8],[1.25,5.9,31.8]],0x39c6c2,'r',4,1.4,.09);
+// storm
+use('s');
+[[5.1,5.6],[11.0,5.6],[8.1,26.0],[3.4,28.0],[14.6,29.0]].forEach(([x,z0])=>{const gx=x<6.4?6.8:x>9.8?9.4:x;mk([[x,.06,z0],[x,.06,29.5],[gx,.06,33.4],[gx,.06,34.7],[gx+4,-.2,34.7]],0x7fc4f5,'s',4,2.4,.13,true)});
 // labels
-const LB=[['WC pan',3.25,.9,3.2],['Shared vent stack',3.9,3.5,3.2],['Inspection chamber (WC pair)',3.9,.1,ZV],['Sink',7.15,1.0,3.3],['Trapped gully + grease trap (kitchen pair)',7.8,.1,ZV],['Collector drain, falls to trunk',13.2,-1.0,ZV],['To septic tank or sewer',XE,-.6,8.5],['Unit 1',1.95,.1,1.2],['Unit 2',5.85,.1,1.2],['Unit 3',9.75,.1,1.2],['Unit 4',13.65,.1,1.2]];
+const LB=[['Back wing: 4 units',8.1,3.7,2.2,'u'],['Left wing: 5 units',2.2,3.7,17.4,'u'],['Middle block: 4 units',8.1,4.0,13.4,'u'],['Right wing: 4 units',14,3.7,13.4,'u'],['Gate',8.1,2.6,33.4,'u'],
+['Pit latrine (existing): black water only',14,3.4,27,'b'],['Inspection chamber per WC pair',4.6,.4,17.4,'b'],['Shared vent stack',3.4,3.6,17.4,'b'],
+['Trapped gully per kitchen pair',4.9,.4,13.4,'g'],['Grease trap',5.2,-.3,28.2,'g'],['Soakpit (grey water)',5.2,.5,31.4,'g'],
+['Valley gutter (no downpipes)',5.15,2.9,14,'r'],['Collector gutter',8.1,2.8,22.4,'r'],['Ground tank 2 near the units',2.3,2.1,26.7,'r'],['Ground tank 1 + pump',2.9,2.1,31.8,'r'],['Water tower: high-level tanks',.95,7.6,31.8,'r'],
+['Ground falls to the gate',8.1,.3,29.8,'s'],['Road drainage',8.1,.2,34.7,'s']];
 const els=LB.map(l=>{const e=document.createElement('div');e.className='lb';e.textContent=l[0];wrap.appendChild(e);return e});
-const V=[{t:.35,p:.5,r:27,x:8,y:-.2,z:3.5},{t:.5,p:.45,r:8.5,x:3.9,y:.4,z:3.6},{t:-.45,p:.45,r:8.5,x:7.8,y:.3,z:3.6},{t:.2,p:.22,r:15,x:12,y:-.7,z:4.5}];
+let show={b:1,g:1,r:1,s:1};
+function setS(k){for(const s in show){show[s]=(k=='all'||k==s)?1:0;G[s].visible=!!show[s]}document.querySelectorAll('#sys button').forEach(b=>b.classList.toggle('on',b.dataset.s==k))}
+document.getElementById('sys').onclick=e=>{if(e.target.dataset.s)setS(e.target.dataset.s)};
+const V=[{t:.55,p:.6,r:58,x:8.1,y:0,z:17},{t:.9,p:.5,r:13,x:5,y:0,z:13},{t:.5,p:.5,r:24,x:9.5,y:-1,z:28},{t:.75,p:.3,r:14,x:2.4,y:2,z:29.5},{t:.15,p:.35,r:18,x:8.1,y:0,z:33.5}];
 let cur={...V[0]},goal={...V[0]};
-function setV(i){goal={...V[i]};document.querySelectorAll('#bt button').forEach((b,j)=>b.classList.toggle('on',i==j))}
-document.getElementById('bt').onclick=e=>{if(e.target.dataset.v!==undefined)setV(+e.target.dataset.v)};
+function setV(i){goal={...V[i]};document.querySelectorAll('#vw button').forEach(b=>b.classList.toggle('on',b.dataset.v==i))}
+document.getElementById('vw').onclick=e=>{if(e.target.dataset.v!==undefined)setV(+e.target.dataset.v)};
 let dn=false,lx=0,ly=0;const cv=ren.domElement;
 cv.onpointerdown=e=>{dn=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
 cv.onpointerup=()=>{dn=false;cv.style.cursor='grab'};
 cv.onpointermove=e=>{if(!dn)return;goal.t-=(e.clientX-lx)*.006;goal.p=Math.min(1.45,Math.max(.05,goal.p+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY};
-cv.onwheel=e=>{e.preventDefault();goal.r=Math.min(60,Math.max(4,goal.r*(1+e.deltaY*.001)))};
+cv.onwheel=e=>{e.preventDefault();goal.r=Math.min(120,Math.max(6,goal.r*(1+e.deltaY*.001)))};
 function rs(){ren.setSize(wrap.clientWidth,wrap.clientHeight);cam.aspect=wrap.clientWidth/wrap.clientHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',rs);rs();
 const v3=new THREE.Vector3();const clk=new THREE.Clock();
 function loop(){requestAnimationFrame(loop);const tm=clk.getElapsedTime();
  for(const k in cur)cur[k]+=(goal[k]-cur[k])*.08;
- PS.forEach(o=>{const tot=o.cum[o.cum.length-1];let d=((tm*1.6)+o.ph*tot)%tot;let i=1;while(i<o.cum.length-1&&o.cum[i]<d)i++;
-  const f=(d-o.cum[i-1])/(o.cum[i]-o.cum[i-1]);o.m.position.lerpVectors(o.P[i-1],o.P[i],f)});
+ PS.forEach(o=>{const tot=o.cum[o.cum.length-1];const d=((tm*o.sp)+o.ph*tot)%tot;let i=1;while(i<o.cum.length-1&&o.cum[i]<d)i++;
+  const f=(d-o.cum[i-1])/(o.cum[i]-o.cum[i-1]||1);o.m.position.lerpVectors(o.P[i-1],o.P[i],f)});
  const tg=new THREE.Vector3(cur.x,cur.y,cur.z);
  cam.position.set(tg.x+cur.r*Math.sin(cur.t)*Math.cos(cur.p),tg.y+cur.r*Math.sin(cur.p),tg.z+cur.r*Math.cos(cur.t)*Math.cos(cur.p));
  cam.lookAt(tg);ren.render(scene,cam);
  const w=wrap.clientWidth,h=wrap.clientHeight;
- LB.forEach((l,i)=>{v3.set(l[1],l[2],l[3]).project(cam);const ok=v3.z<1&&(cur.r>14||i<7);els[i].style.display=ok?'block':'none';els[i].style.left=((v3.x+1)/2*w)+'px';els[i].style.top=((1-v3.y)/2*h)+'px'})}
+ LB.forEach((l,i)=>{v3.set(l[1],l[2],l[3]).project(cam);const ok=v3.z<1&&(l[4]=='u'||show[l[4]]);els[i].style.display=ok?'block':'none';els[i].style.left=((v3.x+1)/2*w)+'px';els[i].style.top=((1-v3.y)/2*h)+'px'})}
 loop();
 </script></body></html>
